@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ThinkTank Dashboard
 
-## Getting Started
+> Revenue OS for ThinkTank micro-SaaS projects.
 
-First, run the development server:
+A production-grade Next.js 16 dashboard built with Tailwind CSS and Recharts. Dark-themed, fully responsive, and ready to connect to real data sources.
+
+## Pages
+
+| Route | Description |
+|---|---|
+| `/` | Overview — KPIs, revenue chart, MRR donut, activity feed, projects table |
+| `/projects` | Project status breakdown, revenue summary, full table |
+| `/revenue` | Revenue analytics, monthly breakdown table |
+| `/deploys` | Deploy log with status, branch, commit, duration |
+| `/settings` | Profile, API integrations, preferences |
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Styling:** Tailwind CSS v4
+- **Charts:** Recharts (AreaChart, PieChart)
+- **Icons:** Lucide React
+- **Language:** TypeScript
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd ~/thinktank-projects/dashboard
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Login first (one-time)
+vercel login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Deploy
+vercel deploy --prod
+```
 
-## Learn More
+Or connect the GitHub repo at: https://github.com/thinktank17-ai/thinktank-dashboard
 
-To learn more about Next.js, take a look at the following resources:
+## Connecting Real Data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All mock data lives in `lib/data.ts`. Replace with:
+- **Stripe API** → real revenue/MRR/subscription data
+- **Vercel API** → real deploy logs
+- **GitHub API** → real branch/commit info
+- **Supabase/Turso** → persistent user/project data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## File Structure
 
-## Deploy on Vercel
+```
+app/
+  layout.tsx          # Root layout with sidebar
+  page.tsx            # Overview dashboard
+  projects/page.tsx   # Projects page
+  revenue/page.tsx    # Revenue analytics
+  deploys/page.tsx    # Deploy log
+  settings/page.tsx   # Settings
+components/
+  Sidebar.tsx         # Fixed left nav
+  Header.tsx          # Top bar with search
+  KPICard.tsx         # Metric cards
+  RevenueChart.tsx    # Area chart (toggleable metrics)
+  MRRDonut.tsx        # Donut chart by project
+  ActivityFeed.tsx    # Live activity feed
+  ProjectsTable.tsx   # Projects data table
+  QuickActions.tsx    # Action buttons
+lib/
+  data.ts             # Mock data & TypeScript types
+  utils.ts            # cn(), formatCurrency(), etc.
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Built by Builder · Claude Sonnet · Mac Mini M4
